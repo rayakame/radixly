@@ -166,7 +166,7 @@ def _outcome(function: Callable[..., object], *args: object, **kwargs: object) -
     try:
         return (_Ok, function(*args, **kwargs))
     # The exception is the result under comparison.
-    except Exception as error:  # ruff: ignore[blind-except]
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception]
         return (type(error), error.args)
 
 
@@ -562,7 +562,7 @@ class _OwnEncode(str):  # ruff: ignore[subclass-builtin]
     __slots__ = ()
 
     # pyright wants @override, which needs 3.12; the project floor is 3.11.
-    def encode(self, *_args: object, **_kwargs: object) -> bytes:  # ruff: ignore[no-self-use]  # pyright: ignore[reportImplicitOverride]
+    def encode(self, *_args: object, **_kwargs: object) -> bytes:  # ruff: ignore[unused-self]  # pyright: ignore[reportImplicitOverride]
         return b"4142"
 
 
@@ -573,7 +573,7 @@ class _RaisingEncode(str):  # ruff: ignore[subclass-builtin]
     __slots__ = ()
 
     # pyright wants @override, which needs 3.12; the project floor is 3.11.
-    def encode(self, *_args: object, **_kwargs: object) -> bytes:  # ruff: ignore[no-self-use]  # pyright: ignore[reportImplicitOverride]
+    def encode(self, *_args: object, **_kwargs: object) -> bytes:  # ruff: ignore[unused-self]  # pyright: ignore[reportImplicitOverride]
         message = "no encode today"
         raise RuntimeError(message)
 
@@ -627,7 +627,7 @@ def test_str_like_inputs_go_through_encode(make: Callable[[], object]) -> None:
 def _context_shape(function: Callable[..., object], *args: object) -> tuple[type, type, bool]:
     try:
         function(*args)
-    except Exception as error:  # ruff: ignore[blind-except] -- the exception chain is the subject
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception] -- the exception chain is the subject
         return (type(error), type(error.__context__), error.__suppress_context__)
     message = "expected an exception"
     raise AssertionError(message)
@@ -694,7 +694,7 @@ def _chain_shape(call: Callable[[], object]) -> tuple[tuple[type, bool], ...]:
             _raise_ambient()
         except ValueError:
             call()
-    except Exception as error:  # ruff: ignore[blind-except] -- the exception chain is the subject
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception] -- the exception chain is the subject
         shape: list[tuple[type, bool]] = []
         current: BaseException | None = error
         while current is not None:
@@ -822,7 +822,7 @@ def _chain(function: Callable[..., object], *args: object, **kwargs: object) -> 
     """Return the exception and its hidden context down to the message text, as a debugger shows them."""
     try:
         function(*args, **kwargs)
-    except Exception as error:  # ruff: ignore[blind-except] -- the exception chain is the subject
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception] -- the exception chain is the subject
         context = error.__context__
         return (type(error), error.args, type(context), context.args if context else None, error.__suppress_context__)
     message = "expected an exception"
@@ -862,7 +862,7 @@ class _RaisingWrite(io.BytesIO):
     """An output file whose write fails, to pin that the port passes the failure on untouched."""
 
     # pyright wants @override, which needs 3.12; the project floor is 3.11.
-    def write(self, _buffer: object, /) -> int:  # ruff: ignore[no-self-use]  # pyright: ignore[reportImplicitOverride]
+    def write(self, _buffer: object, /) -> int:  # ruff: ignore[unused-self]  # pyright: ignore[reportImplicitOverride]
         message = "no write today"
         raise RuntimeError(message)
 
@@ -1023,7 +1023,7 @@ def test_legacy_reads_the_object_where_the_stdlib_reads_it(make: Callable[[], ob
 class _LongNamedLine:
     """A file whose line is an instance of a 250-character type, the name binascii cuts at 100 characters."""
 
-    def readline(self) -> object:  # ruff: ignore[no-self-use]
+    def readline(self) -> object:  # ruff: ignore[unused-self]
         return _LONG_NAMED()
 
 
@@ -1282,7 +1282,7 @@ class _ByteArrayEncode(str):  # ruff: ignore[subclass-builtin]
 
     __slots__ = ()
 
-    def encode(self, *_args: object, **_kwargs: object) -> bytearray:  # ruff: ignore[no-self-use]  # pyright: ignore[reportImplicitOverride, reportIncompatibleMethodOverride]
+    def encode(self, *_args: object, **_kwargs: object) -> bytearray:  # ruff: ignore[unused-self]  # pyright: ignore[reportImplicitOverride, reportIncompatibleMethodOverride]
         return bytearray(b"abc")
 
 
@@ -1595,7 +1595,7 @@ def test_py315_b64encode_matches(data: object, altchars: object, padded: object,
 @py315_only
 @settings(max_examples=4000)
 @given(_DECODE_INPUTS, _MAYBE_DECODE_ALTCHARS, _MAYBE_FLAG, _MAYBE_FLAG, _MAYBE_IGNORECHARS, _MAYBE_FLAG)
-def test_py315_b64decode_matches(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def test_py315_b64decode_matches(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     data: object, altchars: object, validate: object, padded: object, ignorechars: object, canonical: object
 ) -> None:
     with warnings.catch_warnings():
@@ -1626,7 +1626,7 @@ def test_py315_b32encode_matches(name: str, data: object, padded: object, wrapco
 @py315_only
 @settings(max_examples=4000)
 @given(_DECODE_INPUTS, _MAYBE_FLAG, _MAYBE_MAP01, _MAYBE_FLAG, _MAYBE_IGNORECHARS, _MAYBE_FLAG)
-def test_py315_b32decode_matches(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def test_py315_b32decode_matches(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     data: object, casefold: object, map01: object, padded: object, ignorechars: object, canonical: object
 ) -> None:
     _assert_same(

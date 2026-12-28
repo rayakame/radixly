@@ -137,8 +137,8 @@ def a85encode(
 ) -> bytes: ...
 
 # The stdlib names these parameters input and output and duck-types the files, so the drop-in does too.
-def encode(input: SupportsRead[bytes], output: SupportsWrite[bytes]) -> None: ...  # ruff: ignore[builtin-argument-shadowing]
-def decode(input: SupportsNoArgReadline[bytes], output: SupportsWrite[bytes]) -> None: ...  # ruff: ignore[builtin-argument-shadowing]
+def encode(input: SupportsRead[bytes], output: SupportsWrite[bytes]) -> None: ...  # ruff: ignore[builtin-parameter-shadowing]
+def decode(input: SupportsNoArgReadline[bytes], output: SupportsWrite[bytes]) -> None: ...  # ruff: ignore[builtin-parameter-shadowing]
 def encodebytes(s: ReadableBuffer) -> bytes: ...
 def decodebytes(s: ReadableBuffer) -> bytes: ...
 

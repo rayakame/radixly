@@ -81,7 +81,7 @@ def raising(function: Callable[..., object], *args: object, **kwargs: object) ->
     def attempt() -> object:
         try:
             function(*args, **kwargs)
-        except Exception as error:  # ruff: ignore[blind-except] -- every error path is under test here
+        except Exception as error:  # ruff: ignore[catch-exception-or-base-exception] -- every error path is under test here
             return type(error)
         # Measuring the success path here would pass while proving nothing about the error path.
         pytest.fail(f"{getattr(function, '__name__', function)} did not raise")
@@ -95,7 +95,7 @@ def either(function: Callable[..., object], *args: object) -> Callable[[], objec
     def attempt() -> object:
         try:
             return function(*args)
-        except Exception as error:  # ruff: ignore[blind-except] -- both outcomes are under measurement
+        except Exception as error:  # ruff: ignore[catch-exception-or-base-exception] -- both outcomes are under measurement
             return type(error)
 
     return attempt
@@ -247,7 +247,7 @@ def test_py315_keywords_keep_nothing() -> None:
     b64 = base64.b64encode(PAYLOAD)
     urlsafe = base64.urlsafe_b64encode(PAYLOAD)
     b32 = base64.b32encode(PAYLOAD)
-    z85 = typing.cast("Callable[..., bytes]", getattr(base64, "z85encode"))  # ruff: ignore[get-attr-with-constant] -- absent from the 3.11 stub
+    z85 = typing.cast("Callable[..., bytes]", getattr(base64, "z85encode"))  # ruff: ignore[getattr-with-constant] -- absent from the 3.11 stub
     successes: list[tuple[str, tuple[object, ...], dict[str, object]]] = [
         ("b64encode", (PAYLOAD,), {"padded": False, "wrapcol": 76}),
         ("b64encode", (PAYLOAD,), {"altchars": b"-_", "wrapcol": 4}),
