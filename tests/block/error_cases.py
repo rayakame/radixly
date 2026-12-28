@@ -36,9 +36,9 @@ class BlockPreset(typing.Protocol):
     """The shape both preset reference modules share."""
 
     @property
-    def START(self) -> int: ...  # ruff: ignore[invalid-function-name]
+    def START(self) -> int: ...  # ruff: ignore[non-lowercase-function-name]
     @property
-    def BITS_PER_CHAR(self) -> int: ...  # ruff: ignore[invalid-function-name]
+    def BITS_PER_CHAR(self) -> int: ...  # ruff: ignore[non-lowercase-function-name]
     @property
     def encode(self) -> Callable[[bytes], str]: ...
     @property

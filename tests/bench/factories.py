@@ -45,7 +45,7 @@ def make_environment(
     )
 
 
-def make_measurement(  # ruff: ignore[too-many-arguments, too-many-positional-arguments] -- factories are knobs
+def make_measurement(  # ruff: ignore[too-many-parameters, too-many-positional-parameters] -- factories are knobs
     codec: str = "base32768",
     direction: str = "encode",
     size_label: str = "1 B",

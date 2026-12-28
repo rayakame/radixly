@@ -36,9 +36,9 @@ class Base85Preset(typing.Protocol):
     """The shape both preset reference modules share."""
 
     @property
-    def ALPHABET(self) -> str: ...  # ruff: ignore[invalid-function-name]
+    def ALPHABET(self) -> str: ...  # ruff: ignore[non-lowercase-function-name]
     @property
-    def BITS_PER_CHAR(self) -> float: ...  # ruff: ignore[invalid-function-name]
+    def BITS_PER_CHAR(self) -> float: ...  # ruff: ignore[non-lowercase-function-name]
     @property
     def encode(self) -> Callable[[bytes], str]: ...
     @property

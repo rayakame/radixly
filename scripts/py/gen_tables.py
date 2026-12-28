@@ -103,7 +103,7 @@ class IndentWriter:
                 file.write(indent + line[0])
 
 
-def _check(condition: bool, message: str) -> None:  # ruff: ignore[boolean-type-hint-positional-argument]
+def _check(condition: bool, message: str) -> None:  # ruff: ignore[boolean-annotated-positional-parameter]
     """Raise on a failed check; assert would vanish under -O."""
     if not condition:
         raise ValueError(message)
